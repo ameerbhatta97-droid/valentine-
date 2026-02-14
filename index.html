@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to top, #ff758c, #ff7eb3);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+h1 {
+  text-align: center;
+  color: #fff;
+  font-size: 2em;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #ff0055;
+}
+
+/* Gift Box */
+.box {
+  width: 150px;
+  height: 150px;
+  background: #ff0055;
+  border-radius: 15px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.5s;
+}
+.box:hover { transform: scale(1.1); }
+.lid {
+  width: 150px;
+  height: 50px;
+  background: #ff69b4;
+  border-radius: 15px 15px 0 0;
+  position: absolute;
+  top: -50px;
+  transition: top 0.5s, transform 0.5s;
+}
+
+/* Hearts animation */
+.heart {
+  position: absolute;
+  font-size: 30px;
+  color: #fff;
+  animation: floatUp 2s linear forwards;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.5); opacity: 1; }
+  100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div>
+<h1>Click the Gift Box 🎁</h1>
+<div class="box" id="giftBox">
+  <div class="lid" id="lid"></div>
+</div>
+</div>
+
+<audio id="loveSound">
+  <source src="https://www.soundjay.com/human/sounds/applause-01.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const box = document.getElementById("giftBox");
+const lid = document.getElementById("lid");
+const sound = document.getElementById("loveSound");
+
+box.addEventListener("click", () => {
+  // open lid animation
+  lid.style.top = "-80px";
+  lid.style.transform = "rotate(-20deg)";
+  
+  // play sound
+  sound.play();
+
+  // create hearts
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "px";
+    heart.style.animationDuration = 2 + Math.random() * 2 + "s";
+    heart.innerHTML = "❤️";
+    box.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+
+  // show text message
+  setTimeout(() => {
+    const msg = document.createElement("h1");
+    msg.innerText = "I Love You 💕";
+    msg.style.fontSize = "2em";
+    msg.style.color = "#fff";
+    msg.style.textAlign = "center";
+    document.body.appendChild(msg);
+  }, 1000);
+});
+</script>
+
+</body>
+</html>
